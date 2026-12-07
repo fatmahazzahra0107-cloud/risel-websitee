@@ -9,18 +9,23 @@ permissions:
 jobs:
   extract:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
 
-      - name: Extract ZIP
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract RISEL ZIP
         run: |
           unzip -o RISEL_Unified_Ready.zip -d .
           rm RISEL_Unified_Ready.zip
 
-      - name: Save files
+      - name: Configure Git
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Commit and push
+        run: |
           git add -A
-          git commit -m "Extract RISEL website"
+          git commit -m "Update RISEL website"
           git push
