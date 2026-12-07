@@ -37,7 +37,7 @@ jobs:
         run: |
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Finalize RISEL demo experience"
+            git commit -m "Update RISEL consistent design"
             git push
           else
             echo "Tidak ada perubahan file."
