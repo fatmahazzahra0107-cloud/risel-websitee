@@ -17,7 +17,7 @@ jobs:
 
       - name: Check ZIP file
         run: |
-          if [ ! -f RISEL_Customer_Full_Redesign.zip ]; then
+          if [ ! -f RISEL_All_Roles_Redesign.zip ]; then
             echo "ERROR: ZIP file tidak ditemukan!"
             ls -la
             exit 1
@@ -25,8 +25,8 @@ jobs:
 
       - name: Extract RISEL ZIP
         run: |
-          unzip -o RISEL_Customer_Full_Redesign.zip -d .
-          rm RISEL_Customer_Full_Redesign.zip
+          unzip -o RISEL_All_Roles_Redesign.zip -d .
+          rm RISEL_All_Roles_Redesign.zip
 
       - name: Configure Git
         run: |
@@ -37,7 +37,7 @@ jobs:
         run: |
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Redesign complete RISEL customer flow"
+            git commit -m "Redesign RISEL access, partner and admin"
             git push
           else
             echo "Tidak ada perubahan file."
