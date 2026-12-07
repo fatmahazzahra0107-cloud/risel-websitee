@@ -220,7 +220,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             return;
           }
           feedback.classList.add('bg-secondary-container', 'text-on-secondary-container');
-          feedback.textContent = 'Login berhasil. Beranda Pelanggan / Dashboard Mitra akan tersedia pada Tahap 3.';
+          feedback.textContent = 'Login berhasil. Membuka Beranda Pelanggan...'; setTimeout(function(){ window.location.href = '/customer-app/'; }, 450);
         });
       }
 
