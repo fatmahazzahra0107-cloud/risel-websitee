@@ -1,3 +1,4 @@
+
 name: Extract RISEL ZIP
 
 on:
@@ -14,10 +15,18 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Check ZIP file
+        run: |
+          if [ ! -f RISEL_Customer_Navigation_Fixed.zip ]; then
+            echo "ERROR: ZIP file tidak ditemukan!"
+            ls -la
+            exit 1
+          fi
+
       - name: Extract RISEL ZIP
         run: |
-          unzip -o RISEL_Unified_Ready.zip -d .
-          rm RISEL_Unified_Ready.zip
+          unzip -o RISEL_Customer_Navigation_Fixed.zip -d .
+          rm RISEL_Customer_Navigation_Fixed.zip
 
       - name: Configure Git
         run: |
@@ -27,5 +36,9 @@ jobs:
       - name: Commit and push
         run: |
           git add -A
-          git commit -m "Update RISEL website"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update RISEL customer prototype"
+            git push
+          else
+            echo "Tidak ada perubahan file."
+          fi
