@@ -127,7 +127,14 @@ button,[role=button],a[class*="bg-"]{transition:background-color .18s ease,borde
 .risel-nav-links a{border-radius:10px!important}
 @media(max-width:900px){.risel-global-nav{height:58px!important}}
 </style>
-</head>
+<style id="risel-readable-sidebar-and-logo">
+/* Sidebar labels remain readable even when icon fonts are unavailable. */
+.material-symbols-outlined,.material-icons,.material-icons-outlined,.ico,.icon,.nav-icon,.sidebar-icon{display:none!important}
+.risel-side a,.risel-role-page aside a{gap:0!important;letter-spacing:0!important}
+.risel-side a::first-letter,.risel-role-page aside a::first-letter{font-size:inherit!important}
+header .brand img,.brand img,.head .brand img{background:#fff!important;border-radius:10px!important;padding:5px!important;object-fit:contain!important;box-shadow:0 1px 5px #10213c18!important}
+.risel-desktop-gate .gate-card img{background:#fff!important;border-radius:14px!important;padding:8px!important;object-fit:contain!important}
+</style></head>
 <body class="bg-background text-on-background font-body antialiased risel-role-page"><nav class="risel-global-nav" aria-label="Navigasi prototype"><a class="risel-brand" href="/splash/0201Splash.html">RISEL</a><div class="risel-nav-links"><a href="/login/0205Login.html">Login</a><a href="/customer-app/">Customer</a><a href="/store-dashboard/0901StoreDashboard.html">Mitra</a><a href="/admin-dashboard/1101AdminDashboard.html">Admin</a></div></nav><div class="risel-desktop-gate"><div class="gate-card"><img src="/assets/logo_risel_bc702d.png.png" alt="RISEL"><div class="gate-label">RISEL · DASHBOARD OPERASIONAL</div><h1>Gunakan laptop atau komputer</h1><p>Dashboard Mitra dan Admin dirancang dengan tampilan lebar agar tabel, laporan, dan menu operasional mudah dibaca. Silakan buka halaman ini melalui desktop atau laptop untuk demo.</p><a href="/splash/0201Splash.html">Kembali ke halaman utama</a></div></div>
   <aside class="risel-side"><div class="side-title">RISEL · MITRA</div><a href="/store-dashboard/0901StoreDashboard.html">Dashboard</a><a href="/order-management/1001OrderManagement.html">Pesanan</a><a href="/order-detail-diagnosis/1002OrderDetailDiagnosis.html">Diagnosis</a><a href="/price-proposal/1003PriceProposal.html">Penawaran Harga</a><a href="/sparepart-inventory/1004SparepartInventory.html">Stok Suku Cadang</a><a href="/financial-report/1005FinancialReport.html">Laporan Keuangan</a><a href="/store-profile/1006StoreProfile.html">Profil Toko</a><a href="/repair-documentation/0702RepairDocumentation.html">Dokumentasi Servis</a><a href="/device-received/0601DeviceReceived.html">Perangkat Diterima</a><a href="/diagnosis-process/0602DiagnosisProcess.html">Proses Diagnosis</a><a href="/final-price-proposal/0603FinalPriceProposal.html">Persetujuan Harga</a><a href="/service-completed/0704ServiceCompleted.html">Servis Selesai</a><a href="/commission-revenue/1106CommissionRevenue.html">Pendapatan & Komisi</a></aside><div id="page-root" class="min-h-[884px] flex flex-col max-w-md mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
 

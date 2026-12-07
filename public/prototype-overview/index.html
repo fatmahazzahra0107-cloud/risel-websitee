@@ -132,7 +132,14 @@ button,[role=button],a[class*="bg-"]{transition:background-color .18s ease,borde
 .risel-nav-links a{border-radius:10px!important}
 @media(max-width:900px){.risel-global-nav{height:58px!important}}
 </style>
-</head>
+<style id="risel-readable-sidebar-and-logo">
+/* Sidebar labels remain readable even when icon fonts are unavailable. */
+.material-symbols-outlined,.material-icons,.material-icons-outlined,.ico,.icon,.nav-icon,.sidebar-icon{display:none!important}
+.risel-side a,.risel-role-page aside a{gap:0!important;letter-spacing:0!important}
+.risel-side a::first-letter,.risel-role-page aside a::first-letter{font-size:inherit!important}
+header .brand img,.brand img,.head .brand img{background:#fff!important;border-radius:10px!important;padding:5px!important;object-fit:contain!important;box-shadow:0 1px 5px #10213c18!important}
+.risel-desktop-gate .gate-card img{background:#fff!important;border-radius:14px!important;padding:8px!important;object-fit:contain!important}
+</style></head>
 <body class="bg-background text-on-background font-body antialiased selection:bg-secondary-container selection:text-on-secondary-container"><nav class="risel-global-nav" aria-label="Navigasi prototype"><a class="risel-brand" href="/splash/0201Splash.html">RISEL</a><div class="risel-nav-links"><a href="/login/0205Login.html">Login</a><a href="/customer-app/">Customer</a><a href="/store-dashboard/0901StoreDashboard.html">Mitra</a><a href="/admin-dashboard/1101AdminDashboard.html">Admin</a></div></nav>
   <div class="min-h-[1024px] w-full max-w-[1440px] mx-auto px-xl py-lg flex flex-col gap-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
