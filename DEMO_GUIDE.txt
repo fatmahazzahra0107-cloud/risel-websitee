@@ -1,11 +1,7 @@
-RISEL DEMO BUILD
-
-ENTRY: /splash/0201Splash.html (root / redirects here)
-TOP ACCESS: Login, Customer, Mitra, Admin.
-LOGIN: demo form routes to Customer app.
-REGISTRATION: choose Customer or Mitra; forms route to corresponding prototype.
-CUSTOMER: /customer-app/ (retains full customer flow from source archive).
-MITRA: /store-dashboard/0901StoreDashboard.html (desktop/laptop only).
-ADMIN: /admin-dashboard/1101AdminDashboard.html (desktop/laptop only).
-
-Note: prototype-only interactions and sample data; no production authentication, backend, GPS, or payment integration.
+RISEL DEMO
+- Buka website atau scan QR: langsung masuk ke Login.
+- Tombol prototype di bagian paling atas: Login, Customer, Mitra, Admin.
+- Registrasi dari Login langsung membuka formulir registrasi Customer tanpa menu perantara.
+- Customer memakai prototype Customer yang sudah ada.
+- Dashboard Mitra/Admin tetap memiliki sidebar; tema warna dan font diseragamkan ke navy/teal Inter.
+- Prototype ini memakai data demo dan simulasi, bukan autentikasi/database/pembayaran sungguhan.
