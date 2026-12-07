@@ -1,0 +1,185 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08-05 Edit Profile — RISEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1022',
+        'on-navy': '#FFFFFF',
+        'cyan': '#20C5DC',
+        'on-cyan': '#0B1022',
+        'lime': '#B7F438',
+        'on-lime': '#0B1022',
+        'white': '#FFFFFF',
+        'background': '#F5F7FA',
+        'on-background': '#182230',
+        'primary-text': '#182230',
+        'secondary-text': '#778397',
+        'primary': '#0B1022',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#161B2D',
+        'secondary': '#20C5DC',
+        'on-secondary': '#0B1022',
+        'secondary-container': '#D3F7FF',
+        'on-secondary-container': '#00363E',
+        'tertiary': '#B7F438',
+        'on-tertiary': '#0B1022',
+        'tertiary-container': '#D6FF89',
+        'on-tertiary-container': '#131F00',
+        'surface': '#FFFFFF',
+        'on-surface': '#182230',
+        'surface-container-low': '#F5F7FA',
+        'surface-container': '#EFF1F4',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B6577',
+        'outline': '#A9ABAE',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div id="page-root" class="min-h-[884px] flex flex-col max-w-md mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../customer-profile/0804CustomerProfile.html" aria-label="Kembali ke profil" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-navy hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+          Edit Profil
+        </h1>
+      </div>
+      <span class="font-label text-label-sm px-sm py-xs rounded-full bg-surface-container text-on-surface-variant shrink-0" data-design-text-token="label-sm">
+        Data Demo
+      </span>
+    </header>
+
+    <!-- Main -->
+    <main class="px-lg py-lg flex flex-col gap-md flex-1">
+
+      <form class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col gap-md">
+        <div class="flex flex-col gap-xs">
+          <label for="profile-name" class="font-label text-label-md text-navy" data-design-text-token="label-md">Nama Lengkap</label>
+          <input id="profile-name" type="text" value="Budi Santoso" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy focus:border-cyan focus:ring-cyan">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="profile-phone" class="font-label text-label-md text-navy" data-design-text-token="label-md">Nomor Telepon</label>
+          <input id="profile-phone" type="tel" value="+62 812-0000-0804" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy tabular-nums focus:border-cyan focus:ring-cyan">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="profile-email" class="font-label text-label-md text-navy" data-design-text-token="label-md">Email</label>
+          <input id="profile-email" type="email" value="budi.demo@risel.id" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy focus:border-cyan focus:ring-cyan">
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="profile-address" class="font-label text-label-md text-navy" data-design-text-token="label-md">Alamat Utama</label>
+          <textarea id="profile-address" rows="3" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy focus:border-cyan focus:ring-cyan">Jl. Jend. Sudirman No. 120, Pekanbaru, Riau</textarea>
+        </div>
+      </form>
+
+      <div id="save-feedback" class="hidden rounded-xl bg-tertiary-container border border-outline-variant p-md flex items-center gap-sm" role="status">
+        <span class="material-symbols-outlined text-[20px] text-on-tertiary-container" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-md text-on-tertiary-container" data-design-text-token="label-md">
+          Perubahan profil berhasil disimpan.
+        </span>
+      </div>
+
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="w-full bg-surface border-t border-outline-variant px-lg py-md">
+      <button type="button" id="btn-save-profile" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
+        <span data-design-text-token="label-lg">Simpan Perubahan</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('btn-save-profile');
+      var feedback = document.getElementById('save-feedback');
+      if (btn && feedback) {
+        btn.addEventListener('click', function () {
+          feedback.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>02-07 Customer Registration — RISEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1022',
+        'on-navy': '#FFFFFF',
+        'cyan': '#20C5DC',
+        'on-cyan': '#0B1022',
+        'lime': '#B7F438',
+        'on-lime': '#0B1022',
+        'white': '#FFFFFF',
+        'background': '#F5F7FA',
+        'on-background': '#182230',
+        'primary-text': '#182230',
+        'secondary-text': '#778397',
+        'primary': '#0B1022',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#161B2D',
+        'secondary': '#20C5DC',
+        'on-secondary': '#0B1022',
+        'secondary-container': '#D3F7FF',
+        'on-secondary-container': '#00363E',
+        'tertiary': '#B7F438',
+        'on-tertiary': '#0B1022',
+        'tertiary-container': '#D6FF89',
+        'on-tertiary-container': '#131F00',
+        'surface': '#FFFFFF',
+        'on-surface': '#182230',
+        'surface-container-low': '#F5F7FA',
+        'surface-container': '#EFF1F4',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B6577',
+        'outline': '#A9ABAE',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <main class="min-h-[884px] flex flex-col justify-between px-lg py-xl max-w-md mx-auto gap-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-md">
+      <div class="flex items-center justify-between">
+        <a href="../registration-role/0206RegistrationRole.html" aria-label="Kembali ke pilihan peran" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface border border-outline-variant text-navy hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <span class="font-label text-label-sm px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container" data-design-text-token="label-sm">Akun Pelanggan</span>
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <h1 class="font-headline text-display-lg-mobile text-navy" data-design-text-token="display-lg-mobile">
+          Daftar sebagai Pelanggan
+        </h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Lengkapi data diri untuk mulai memesan layanan servis elektronik.
+        </p>
+      </div>
+    </header>
+
+    <!-- Registration Form Card -->
+    <section class="bg-surface rounded-xl border border-outline-variant shadow-sm p-lg flex flex-col gap-md">
+      <form id="customer-reg-form" class="flex flex-col gap-md" novalidate>
+        <!-- Nama lengkap -->
+        <div class="flex flex-col gap-xs" data-component-id="input-text" data-component-type="input-field" data-component-variant="default">
+          <label for="cust-name" class="font-label text-label-md text-navy" data-design-text-token="label-md">Nama lengkap</label>
+          <input id="cust-name" type="text" placeholder="Contoh: Budi Santoso" required class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan focus:ring-1 focus:ring-cyan">
+        </div>
+
+        <!-- Nomor HP -->
+        <div class="flex flex-col gap-xs" data-component-id="input-text" data-component-type="input-field" data-component-variant="default">
+          <label for="cust-phone" class="font-label text-label-md text-navy" data-design-text-token="label-md">Nomor HP</label>
+          <input id="cust-phone" type="tel" placeholder="0812-3456-7890" required class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan focus:ring-1 focus:ring-cyan">
+        </div>
+
+        <!-- Email -->
+        <div class="flex flex-col gap-xs" data-component-id="input-text" data-component-type="input-field" data-component-variant="default">
+          <label for="cust-email" class="font-label text-label-md text-navy" data-design-text-token="label-md">Email</label>
+          <input id="cust-email" type="email" placeholder="budi@email.com" required class="w-full rounded border border-outline-variant bg-surface px-md py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan focus:ring-1 focus:ring-cyan">
+        </div>
+
+        <!-- Password -->
+        <div class="flex flex-col gap-xs" data-component-id="input-password" data-component-type="input-field" data-component-variant="password">
+          <label for="cust-password" class="font-label text-label-md text-navy" data-design-text-token="label-md">Password</label>
+          <div class="relative flex items-center">
+            <input id="cust-password" type="password" placeholder="Minimal 8 karakter" required class="w-full rounded border border-outline-variant bg-surface pl-md pr-xl py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan focus:ring-1 focus:ring-cyan">
+            <button type="button" data-toggle-for="cust-password" aria-label="Tampilkan atau sembunyikan password" class="absolute right-sm p-xs text-on-surface-variant hover:text-navy">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Konfirmasi password -->
+        <div class="flex flex-col gap-xs" data-component-id="input-password" data-component-type="input-field" data-component-variant="password">
+          <label for="cust-confirm" class="font-label text-label-md text-navy" data-design-text-token="label-md">Konfirmasi password</label>
+          <div class="relative flex items-center">
+            <input id="cust-confirm" type="password" placeholder="Ulangi password" required class="w-full rounded border border-outline-variant bg-surface pl-md pr-xl py-sm font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-cyan focus:ring-1 focus:ring-cyan">
+            <button type="button" data-toggle-for="cust-confirm" aria-label="Tampilkan atau sembunyikan konfirmasi password" class="absolute right-sm p-xs text-on-surface-variant hover:text-navy">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <label class="inline-flex items-start gap-sm cursor-pointer pt-xs">
+          <input id="cust-terms" type="checkbox" required class="mt-xs rounded-sm border-outline text-navy focus:ring-cyan">
+          <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">
+            Saya menyetujui syarat dan ketentuan RISEL.
+          </span>
+        </label>
+
+        <div id="cust-feedback" class="hidden rounded p-sm font-body text-body-sm" role="status"></div>
+
+        <!-- Submit Button -->
+        <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
+          <span data-design-text-token="label-lg">Buat Akun</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer class="flex items-center justify-center gap-xs pb-sm">
+      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sudah punya akun?</span>
+      <a href="../login/0205Login.html" class="font-label text-label-lg text-navy hover:underline">
+        <span data-design-text-token="label-lg">Masuk</span>
+      </a>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      document.querySelectorAll('[data-toggle-for]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var target = document.getElementById(btn.getAttribute('data-toggle-for'));
+          if (!target) return;
+          var isPwd = target.type === 'password';
+          target.type = isPwd ? 'text' : 'password';
+          btn.querySelector('span').textContent = isPwd ? 'visibility_off' : 'visibility';
+        });
+      });
+
+      var form = document.getElementById('customer-reg-form');
+      var feedback = document.getElementById('cust-feedback');
+      if (form && feedback) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = document.getElementById('cust-name').value.trim();
+          var phone = document.getElementById('cust-phone').value.trim();
+          var email = document.getElementById('cust-email').value.trim();
+          var pwd = document.getElementById('cust-password').value;
+          var confirm = document.getElementById('cust-confirm').value;
+          var terms = document.getElementById('cust-terms').checked;
+
+          feedback.classList.remove('hidden', 'bg-error-container', 'text-on-error-container', 'bg-tertiary-container', 'text-on-tertiary-container');
+          if (!name || !phone || !email || !pwd || !confirm) {
+            feedback.classList.add('bg-error-container', 'text-on-error-container');
+            feedback.textContent = 'Mohon lengkapi seluruh kolom pendaftaran.';
+            return;
+          }
+          if (pwd !== confirm) {
+            feedback.classList.add('bg-error-container', 'text-on-error-container');
+            feedback.textContent = 'Konfirmasi password tidak cocok.';
+            return;
+          }
+          if (!terms) {
+            feedback.classList.add('bg-error-container', 'text-on-error-container');
+            feedback.textContent = 'Harap setujui syarat dan ketentuan RISEL.';
+            return;
+          }
+          feedback.classList.add('bg-tertiary-container', 'text-on-tertiary-container');
+          feedback.textContent = 'Akun pelanggan berhasil dibuat. Silakan masuk melalui halaman Login.';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

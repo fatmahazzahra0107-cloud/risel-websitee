@@ -1,0 +1,287 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>08-02 Warranty Claim — RISEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1022',
+        'on-navy': '#FFFFFF',
+        'cyan': '#20C5DC',
+        'on-cyan': '#0B1022',
+        'lime': '#B7F438',
+        'on-lime': '#0B1022',
+        'white': '#FFFFFF',
+        'background': '#F5F7FA',
+        'on-background': '#182230',
+        'primary-text': '#182230',
+        'secondary-text': '#778397',
+        'primary': '#0B1022',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#161B2D',
+        'secondary': '#20C5DC',
+        'on-secondary': '#0B1022',
+        'secondary-container': '#D3F7FF',
+        'on-secondary-container': '#00363E',
+        'tertiary': '#B7F438',
+        'on-tertiary': '#0B1022',
+        'tertiary-container': '#D6FF89',
+        'on-tertiary-container': '#131F00',
+        'surface': '#FFFFFF',
+        'on-surface': '#182230',
+        'surface-container-low': '#F5F7FA',
+        'surface-container': '#EFF1F4',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B6577',
+        'outline': '#A9ABAE',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div id="page-root" class="min-h-[884px] flex flex-col max-w-md mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../digital-warranty/0801DigitalWarranty.html" aria-label="Kembali ke garansi digital" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-navy hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+          Klaim Garansi
+        </h1>
+      </div>
+      <span class="font-mono text-mono-sm px-sm py-xs rounded-full bg-surface-container text-navy tabular-nums shrink-0" data-design-text-token="mono-sm">
+        GRN-DEMO-01
+      </span>
+    </header>
+
+    <!-- Main -->
+    <main class="px-lg py-lg flex flex-col gap-md flex-1">
+
+      <!-- Claim Form -->
+      <form id="claim-form" class="flex flex-col gap-md">
+
+        <!-- Select Order / Warranty -->
+        <section class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col gap-sm">
+          <label for="claim-warranty" class="font-headline text-title-md text-navy" data-design-text-token="title-md">
+            1. Pesanan &amp; Garansi
+          </label>
+          <select id="claim-warranty" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy focus:border-cyan focus:ring-cyan">
+            <option value="GRN-DEMO-2026-01">GRN-DEMO-2026-01 • Samsung Galaxy A54 5G</option>
+            <option value="GRN-DEMO-2026-02">GRN-DEMO-2026-02 • ASUS VivoBook 14 (Demo)</option>
+          </select>
+        </section>
+
+        <!-- Select Issue -->
+        <section class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col gap-sm">
+          <label for="claim-issue" class="font-headline text-title-md text-navy" data-design-text-token="title-md">
+            2. Masalah yang Dialami
+          </label>
+          <select id="claim-issue" class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy focus:border-cyan focus:ring-cyan">
+            <option>Layar berkedip atau muncul garis</option>
+            <option>Sentuhan layar tidak responsif</option>
+            <option>Kerusakan berulang pada komponen yang diganti</option>
+            <option>Masalah lainnya</option>
+          </select>
+
+          <label for="claim-notes" class="font-label text-label-md text-navy pt-xs" data-design-text-token="label-md">
+            Jelaskan Keluhan
+          </label>
+          <textarea id="claim-notes" rows="3" placeholder="Ceritakan kondisi perangkat saat ini secara singkat..." class="w-full rounded-lg border border-outline-variant bg-surface-container-low px-md py-sm font-body text-body-md text-navy placeholder:text-on-surface-variant focus:border-cyan focus:ring-cyan"></textarea>
+        </section>
+
+        <!-- Upload Proof -->
+        <section class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col gap-sm">
+          <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">
+            3. Bukti Foto atau Video
+          </span>
+          <label for="claim-file" class="rounded-lg border border-dashed border-outline bg-surface-container-low p-lg flex flex-col items-center justify-center gap-xs text-center cursor-pointer hover:border-cyan transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[28px] text-navy" aria-hidden="true">add_a_photo</span>
+            <span id="claim-file-label" class="font-label text-label-md text-navy" data-design-text-token="label-md">
+              Pilih Foto atau Video Bukti
+            </span>
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Maks. 25 MB • Format JPG, PNG, atau MP4
+            </span>
+            <input id="claim-file" type="file" accept="image/*,video/*" class="sr-only">
+          </label>
+        </section>
+
+        <!-- Expected Solution -->
+        <section class="bg-surface rounded-xl border border-outline-variant p-lg shadow-sm flex flex-col gap-sm">
+          <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">
+            4. Solusi yang Diharapkan
+          </span>
+          <div class="flex flex-col gap-xs">
+            <label class="flex items-center gap-sm p-sm rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer">
+              <input type="radio" name="solution" value="Perbaikan ulang" checked class="text-navy focus:ring-cyan">
+              <span class="font-body text-body-md text-navy" data-design-text-token="body-md">Perbaikan ulang oleh teknisi</span>
+            </label>
+            <label class="flex items-center gap-sm p-sm rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer">
+              <input type="radio" name="solution" value="Penggantian komponen" class="text-navy focus:ring-cyan">
+              <span class="font-body text-body-md text-navy" data-design-text-token="body-md">Penggantian komponen baru</span>
+            </label>
+            <label class="flex items-center gap-sm p-sm rounded-lg border border-outline-variant bg-surface-container-low cursor-pointer">
+              <input type="radio" name="solution" value="Pengecekan ulang" class="text-navy focus:ring-cyan">
+              <span class="font-body text-body-md text-navy" data-design-text-token="body-md">Pengecekan kondisi perangkat terlebih dahulu</span>
+            </label>
+          </div>
+        </section>
+
+      </form>
+
+      <!-- Claim Status Panel (shown on submit) -->
+      <section id="claim-status-panel" class="hidden bg-surface rounded-xl border border-cyan p-lg shadow-sm flex flex-col gap-md" role="status">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-headline text-title-md text-navy" data-design-text-token="title-md">
+            Status Pengajuan Klaim
+          </h2>
+          <span class="font-label text-label-sm px-sm py-xs rounded-full bg-secondary-container text-on-secondary-container" data-design-text-token="label-sm">
+            Dalam Proses
+          </span>
+        </div>
+
+        <ol class="flex flex-col gap-sm">
+          <li class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </span>
+            <span class="font-label text-label-md text-navy" data-design-text-token="label-md">Pengajuan diterima</span>
+          </li>
+          <li class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-navy text-lime flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="material-symbols-outlined text-[14px]">schedule</span>
+            </span>
+            <span class="font-label text-label-md text-navy" data-design-text-token="label-md">Menunggu tanggapan toko</span>
+          </li>
+          <li class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="font-mono text-mono-sm">3</span>
+            </span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dalam proses pemeriksaan</span>
+          </li>
+          <li class="flex items-center gap-sm">
+            <span class="w-6 h-6 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center shrink-0" aria-hidden="true">
+              <span class="font-mono text-mono-sm">4</span>
+            </span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Menunggu penyelesaian</span>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Mediation Info Banner -->
+      <section class="rounded-xl bg-secondary-container/40 border border-outline-variant p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-navy shrink-0" aria-hidden="true">support_agent</span>
+        <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+          Toko diharapkan merespons dalam 2 × 24 jam. Jika belum ada tanggapan atau terjadi kendala, RISEL dapat membantu mediasi sesuai ketentuan layanan.
+        </p>
+      </section>
+
+    </main>
+
+    <!-- Bottom Action -->
+    <footer class="w-full bg-surface border-t border-outline-variant px-lg py-md">
+      <button type="button" id="btn-submit-claim" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
+        <span data-design-text-token="label-lg">Kirim Pengajuan</span>
+      </button>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var fileInput = document.getElementById('claim-file');
+      var fileLabel = document.getElementById('claim-file-label');
+      var submitBtn = document.getElementById('btn-submit-claim');
+      var statusPanel = document.getElementById('claim-status-panel');
+
+      if (fileInput && fileLabel) {
+        fileInput.addEventListener('change', function () {
+          if (fileInput.files && fileInput.files[0]) {
+            fileLabel.textContent = 'File dipilih: ' + fileInput.files[0].name;
+          }
+        });
+      }
+
+      if (submitBtn && statusPanel) {
+        submitBtn.addEventListener('click', function () {
+          statusPanel.classList.remove('hidden');
+          statusPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

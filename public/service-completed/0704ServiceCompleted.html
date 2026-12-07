@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>07-04 Service Completed — RISEL</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'navy': '#0B1022',
+        'on-navy': '#FFFFFF',
+        'cyan': '#20C5DC',
+        'on-cyan': '#0B1022',
+        'lime': '#B7F438',
+        'on-lime': '#0B1022',
+        'white': '#FFFFFF',
+        'background': '#F5F7FA',
+        'on-background': '#182230',
+        'primary-text': '#182230',
+        'secondary-text': '#778397',
+        'primary': '#0B1022',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EFF0FF',
+        'on-primary-container': '#161B2D',
+        'secondary': '#20C5DC',
+        'on-secondary': '#0B1022',
+        'secondary-container': '#D3F7FF',
+        'on-secondary-container': '#00363E',
+        'tertiary': '#B7F438',
+        'on-tertiary': '#0B1022',
+        'tertiary-container': '#D6FF89',
+        'on-tertiary-container': '#131F00',
+        'surface': '#FFFFFF',
+        'on-surface': '#182230',
+        'surface-container-low': '#F5F7FA',
+        'surface-container': '#EFF1F4',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#5B6577',
+        'outline': '#A9ABAE',
+        'outline-variant': '#E0E3E6',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+      },
+      fontFamily: {
+        'display': ['"Manrope"', 'sans-serif'],
+        'headline': ['"Manrope"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Manrope:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div id="page-root" class="min-h-[884px] flex flex-col max-w-md mx-auto bg-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="bg-surface border-b border-outline-variant px-lg py-md flex items-center justify-between gap-md sticky top-0 z-20">
+      <div class="flex items-center gap-sm">
+        <a href="../service-tracking/0701ServiceTracking.html" aria-label="Kembali ke lacak servis" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-low border border-outline-variant text-navy hover:bg-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-navy" data-design-text-token="title-lg">
+          Layanan Selesai
+        </h1>
+      </div>
+      <span class="font-mono text-mono-sm px-sm py-xs rounded-full bg-surface-container text-navy tabular-nums" data-design-text-token="mono-sm">
+        RSL-DEMO-01
+      </span>
+    </header>
+
+    <!-- Main -->
+    <main class="px-lg py-lg flex flex-col gap-md flex-1">
+
+      <!-- Success Hero -->
+      <section class="flex flex-col items-center text-center gap-sm pt-sm">
+        <div class="w-20 h-20 rounded-full bg-navy flex items-center justify-center shadow-sm">
+          <span class="material-symbols-outlined text-[44px] text-lime" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+        </div>
+        <h2 class="font-headline text-display-lg-mobile text-navy text-balance" data-design-text-token="display-lg-mobile">
+          Perangkat Berhasil Diperbaiki!
+        </h2>
+        <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+          Perbaikan perangkat Anda telah selesai dan siap diserahkan oleh toko.
+        </p>
+      </section>
+
+      <!-- Result Photo Placeholder & Service Summary -->
+      <section class="bg-surface rounded-xl border border-outline-variant overflow-hidden shadow-sm flex flex-col">
+        <div class="aspect-[4/3] w-full bg-surface-container-low border-b border-dashed border-outline flex flex-col items-center justify-center gap-xs p-lg text-center">
+          <span class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center text-navy" aria-hidden="true">
+            <span class="material-symbols-outlined text-[24px]">photo_camera</span>
+          </span>
+          <span class="font-label text-label-md text-navy" data-design-text-token="label-md">Foto Hasil Akhir Perangkat (Placeholder)</span>
+          <span class="font-body text-body-sm text-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Foto perangkat setelah perbaikan akan ditampilkan di sini setelah diunggah oleh toko.
+          </span>
+        </div>
+
+        <div class="p-lg flex flex-col gap-sm">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Toko Servis</span>
+            <span class="font-label text-label-md text-navy" data-design-text-token="label-md">Contoh Toko Servis 01</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Ringkasan Layanan</span>
+            <span class="font-label text-label-md text-navy text-right" data-design-text-token="label-md">Ganti Modul Layar OLED</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Tanggal Penyelesaian</span>
+            <span class="font-label text-label-md text-navy tabular-nums" data-design-text-token="label-md">8 Des 2026 • 15.45 WIB</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Digital Warranty Info -->
+      <section class="bg-surface rounded-xl border border-outline-variant p-md shadow-sm flex items-center gap-md">
+        <span class="w-11 h-11 rounded-lg bg-tertiary-container text-on-tertiary-container flex items-center justify-center shrink-0" aria-hidden="true">
+          <span class="material-symbols-outlined text-[24px]">verified_user</span>
+        </span>
+        <div class="flex flex-col gap-xs flex-1">
+          <span class="font-label text-label-md text-navy" data-design-text-token="label-md">Garansi Digital 30 Hari</span>
+          <span class="font-body text-body-sm text-on-surface-variant tabular-nums" data-design-text-token="body-sm">
+            Berlaku hingga 7 Jan 2027 untuk modul layar
+          </span>
+        </div>
+      </section>
+
+      <!-- Inspection Reminder -->
+      <section class="rounded-xl bg-secondary-container/40 border border-outline-variant p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-navy shrink-0" aria-hidden="true">info</span>
+        <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
+          Periksa kondisi fisik dan fungsi perangkat Anda terlebih dahulu sebelum menekan tombol Konfirmasi Penyelesaian.
+        </p>
+      </section>
+
+      <!-- Interactive Feedback Panel -->
+      <div id="action-feedback" class="hidden rounded-xl bg-tertiary-container border border-outline-variant p-md flex flex-col gap-xs" role="status">
+        <span id="action-feedback-title" class="font-label text-label-md text-on-tertiary-container" data-design-text-token="label-md"></span>
+        <p id="action-feedback-body" class="font-body text-body-sm text-on-tertiary-container" data-design-text-token="body-sm"></p>
+      </div>
+
+    </main>
+
+    <!-- Bottom Actions -->
+    <footer class="w-full bg-surface border-t border-outline-variant px-lg py-md flex flex-col gap-sm">
+      <button type="button" id="btn-confirm-completion" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assignment_turned_in</span>
+        <span data-design-text-token="label-lg">Konfirmasi Penyelesaian</span>
+      </button>
+
+      <div class="grid grid-cols-2 gap-sm">
+        <button type="button" id="btn-view-warranty" class="w-full inline-flex items-center justify-center gap-xs rounded px-md py-md bg-secondary-container text-on-secondary-container font-label text-label-md transition-colors duration-state-change hover:bg-cyan">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+          <span data-design-text-token="label-md">Lihat Garansi</span>
+        </button>
+
+        <button type="button" id="btn-contact-shop" class="w-full inline-flex items-center justify-center gap-xs rounded px-md py-md bg-surface text-navy border border-outline-variant font-label text-label-md transition-colors duration-state-change hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-md">Hubungi Toko</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var box = document.getElementById('action-feedback');
+      var titleEl = document.getElementById('action-feedback-title');
+      var bodyEl = document.getElementById('action-feedback-body');
+
+      function showFeedback(title, body) {
+        if (!box) return;
+        titleEl.textContent = title;
+        bodyEl.textContent = body;
+        box.classList.remove('hidden');
+      }
+
+      var btnConfirm = document.getElementById('btn-confirm-completion');
+      if (btnConfirm) {
+        btnConfirm.addEventListener('click', function () {
+          showFeedback(
+            'Penyelesaian Layanan Dikonfirmasi',
+            'Terima kasih! Dana pembayaran diteruskan ke toko dan kartu garansi digital 30 hari kini aktif.'
+          );
+        });
+      }
+
+      var btnWarranty = document.getElementById('btn-view-warranty');
+      if (btnWarranty) {
+        btnWarranty.addEventListener('click', function () {
+          showFeedback(
+            'Kartu Garansi Digital (Tahap Berikutnya)',
+            'Halaman detail Garansi Digital & Ulasan akan tersedia pada Tahap 8.'
+          );
+        });
+      }
+
+      var btnContact = document.getElementById('btn-contact-shop');
+      if (btnContact) {
+        btnContact.addEventListener('click', function () {
+          showFeedback(
+            'Kontak Contoh Toko Servis 01',
+            'Hubungi melalui WhatsApp / Telepon Demo: +62 812-0000-0101 (09.00 – 20.00 WIB).'
+          );
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
