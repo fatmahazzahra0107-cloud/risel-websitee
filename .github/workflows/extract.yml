@@ -1,4 +1,3 @@
-
 name: Extract RISEL ZIP
 
 on:
@@ -17,7 +16,7 @@ jobs:
 
       - name: Check ZIP file
         run: |
-          if [ ! -f RISEL_Login_Registration_Dashboard_Fix.zip ]; then
+          if [ ! -f RISEL_Prototype_Escrow_Commission_Fix.zip ]; then
             echo "ERROR: ZIP file tidak ditemukan!"
             ls -la
             exit 1
@@ -25,8 +24,8 @@ jobs:
 
       - name: Extract RISEL ZIP
         run: |
-          unzip -o RISEL_Login_Registration_Dashboard_Fix.zip -d .
-          rm RISEL_Login_Registration_Dashboard_Fix.zip
+          unzip -o RISEL_Prototype_Escrow_Commission_Fix.zip -d .
+          rm RISEL_Prototype_Escrow_Commission_Fix.zip
 
       - name: Configure Git
         run: |
@@ -37,7 +36,7 @@ jobs:
         run: |
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Fix RISEL login registration and dashboard"
+            git commit -m "Fix RISEL escrow and commission prototype"
             git push
           else
             echo "Tidak ada perubahan file."
