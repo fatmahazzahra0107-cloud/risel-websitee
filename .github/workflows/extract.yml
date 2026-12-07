@@ -17,16 +17,16 @@ jobs:
 
       - name: Check ZIP file
         run: |
-          if [ ! -f RISEL_Demo_Ready_Final.zip ]; then
-            echo "ERROR: ZIP file tidak ditemukan!"
+          if [ ! -f RISEL_Consistent_Design.zip ]; then
+            echo "ERROR: RISEL_Consistent_Design.zip tidak ditemukan!"
             ls -la
             exit 1
           fi
 
       - name: Extract RISEL ZIP
         run: |
-          unzip -o RISEL_Demo_Ready_Final.zip -d .
-          rm RISEL_Demo_Ready_Final.zip
+          unzip -o RISEL_Consistent_Design.zip -d .
+          rm RISEL_Consistent_Design.zip
 
       - name: Configure Git
         run: |
