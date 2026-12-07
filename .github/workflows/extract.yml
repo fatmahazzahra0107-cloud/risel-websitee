@@ -17,7 +17,7 @@ jobs:
 
       - name: Check ZIP file
         run: |
-          if [ ! -f RISEL_Customer_Navigation_Fixed.zip ]; then
+          if [ ! -f RISEL_Customer_Prototype_Splash.zip ]; then
             echo "ERROR: ZIP file tidak ditemukan!"
             ls -la
             exit 1
@@ -25,8 +25,8 @@ jobs:
 
       - name: Extract RISEL ZIP
         run: |
-          unzip -o RISEL_Customer_Navigation_Fixed.zip -d .
-          rm RISEL_Customer_Navigation_Fixed.zip
+          unzip -o RISEL_Customer_Prototype_Splash.zip -d .
+          rm RISEL_Customer_Prototype_Splash.zip
 
       - name: Configure Git
         run: |
@@ -37,7 +37,7 @@ jobs:
         run: |
           git add -A
           if ! git diff --cached --quiet; then
-            git commit -m "Update RISEL customer prototype"
+            git commit -m "Update RISEL splash entry"
             git push
           else
             echo "Tidak ada perubahan file."
