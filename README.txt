@@ -9,3 +9,9 @@ Cara deploy:
 
 Setelah deployment berhasil, kirim URL *.vercel.app agar QR Code dapat dibuat.
 Catatan: file ini menyiapkan 50 halaman HTML dan tautan antarhalaman sesuai rute yang terdeteksi. Fungsi backend (akun, database, transaksi) belum tersedia.
+
+Perbaikan prototype terbaru:
+- Skema komisi RISEL diseragamkan menjadi 8% pada Laporan Keuangan Mitra.
+- Customer diarahkan dari pengajuan ke Pembayaran Aman dengan skema escrow.
+- Halaman Pembayaran Aman, status pembayaran, Info Pesanan, dan Garansi Digital saling terhubung dalam alur demo.
+- Pembayaran/escrow tetap simulasi prototype; belum memproses dana atau transaksi nyata.

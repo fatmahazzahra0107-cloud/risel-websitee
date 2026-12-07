@@ -157,15 +157,15 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
       <section class="bg-surface rounded-xl border border-outline-variant p-lg flex flex-col gap-md shadow-sm">
         <div class="flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">No. Pesanan</span>
-          <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm">RSL-DEMO-20261207-01</span>
+          <span class="font-mono text-mono-sm text-navy tabular-nums" data-design-text-token="mono-sm"><span id="escrow-order-id">RSL-DEMO-20261207-01</span></span>
         </div>
         <div class="flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Toko Servis</span>
-          <span class="font-label text-label-md text-navy" data-design-text-token="label-md">Contoh Toko Servis 01</span>
+          <span class="font-label text-label-md text-navy" data-design-text-token="label-md"><span id="escrow-shop-name">Contoh Toko Servis 01</span></span>
         </div>
         <div class="pt-sm border-t border-outline-variant flex items-center justify-between gap-sm">
           <span class="font-headline text-title-md text-navy" data-design-text-token="title-md">Total Pembayaran</span>
-          <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md">Rp820.000</span>
+          <span class="font-headline text-headline-md text-navy tabular-nums" data-design-text-token="headline-md"><span id="escrow-total">Menunggu penawaran harga mitra</span></span>
         </div>
       </section>
 
@@ -211,7 +211,7 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
       <section class="rounded-xl bg-secondary-container/40 border border-outline-variant p-md flex items-start gap-sm">
         <span class="material-symbols-outlined text-[20px] text-navy shrink-0" aria-hidden="true">verified_user</span>
         <p class="font-body text-body-sm text-on-surface text-pretty" data-design-text-token="body-sm">
-          Pembayaran ditangani melalui integrasi dengan penyedia pembayaran berizin. Dana ditahan sementara oleh penyedia pembayaran sampai proses layanan selesai sesuai ketentuan.
+          Pembayaran pada prototype ini disimulasikan melalui penyedia pembayaran. Dana ditahan sementara dalam skema escrow RISEL dan baru diteruskan kepada mitra setelah layanan selesai sesuai ketentuan. Pilih kanal pembayaran di bawah ini.
         </p>
       </section>
 
@@ -219,7 +219,7 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
 
     <!-- Bottom Action -->
     <footer class="w-full bg-surface border-t border-outline-variant px-lg py-md">
-      <a href="../payment-success/0605PaymentSuccess.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
+      <a href="../payment-success/0605PaymentSuccess.html" id="escrow-pay-now" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-sm rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
         <span data-design-text-token="label-lg">Bayar Sekarang</span>
         <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
       </a>
@@ -229,8 +229,16 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
 
   <script>
     (function () {
+      var savedOrder = null; try { savedOrder = JSON.parse(localStorage.getItem('risel_order') || 'null'); } catch(e) {}
+      if (savedOrder) {
+        var idNode=document.getElementById('escrow-order-id'); if(idNode) idNode.textContent=savedOrder.id || 'RSL-DEMO';
+        var shopNode=document.getElementById('escrow-shop-name'); if(shopNode) shopNode.textContent=savedOrder.shop || 'Toko mitra RISEL';
+        var totalNode=document.getElementById('escrow-total'); if(totalNode) totalNode.textContent=savedOrder.total || 'Menunggu penawaran harga mitra';
+      }
+      var selectedMethod = 'QRIS';
       document.querySelectorAll('.pay-option').forEach(function (opt) {
         opt.addEventListener('click', function () {
+          selectedMethod = opt.getAttribute('data-pay-method') || 'QRIS';
           document.querySelectorAll('.pay-option').forEach(function (o) {
             o.className = 'pay-option bg-surface rounded-xl border border-outline-variant p-md flex items-center gap-md text-left shadow-sm';
             var icons = o.querySelectorAll('.material-symbols-outlined');
@@ -249,6 +257,7 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
           }
         });
       });
+      var payLink=document.getElementById('escrow-pay-now'); if(payLink){payLink.addEventListener('click',function(){try{var o=JSON.parse(localStorage.getItem('risel_order')||'null');if(o){o.payment='Escrow RISEL';o.paymentMethod=selectedMethod;o.paymentStatus='Simulasi pembayaran berhasil — dana ditahan dalam escrow';o.status='Pembayaran aman — menunggu penyelesaian layanan';localStorage.setItem('risel_order',JSON.stringify(o));}}catch(e){}});}
     })();
   </script>
 

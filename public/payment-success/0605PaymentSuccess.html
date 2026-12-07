@@ -148,7 +148,7 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
           Pembayaran Berhasil
         </h1>
         <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
-          Dana Anda telah diterima oleh penyedia pembayaran berizin. Toko servis kini dapat memulai perbaikan perangkat Anda.
+          Pembayaran pada prototype berhasil disimulasikan. Dana ditampilkan dalam status escrow dan belum diteruskan kepada mitra sampai layanan selesai sesuai ketentuan.
         </p>
       </div>
 
@@ -165,11 +165,11 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
       <div class="flex flex-col gap-sm">
         <div class="flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Total Pembayaran</span>
-          <span class="font-headline text-title-md text-navy tabular-nums" data-design-text-token="title-md">Rp820.000</span>
+          <span class="font-headline text-title-md text-navy tabular-nums" data-design-text-token="title-md">Menunggu penawaran harga mitra</span>
         </div>
         <div class="flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Metode Pembayaran</span>
-          <span class="font-label text-label-md text-navy" data-design-text-token="label-md">QRIS</span>
+          <span class="font-label text-label-md text-navy" data-design-text-token="label-md" id="success-payment-method">QRIS</span>
         </div>
         <div class="flex items-center justify-between gap-sm">
           <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Waktu Transaksi</span>
@@ -184,32 +184,36 @@ header .brand img,.brand img,.head .brand img{background:#fff!important;border-r
       </div>
 
       <div id="status-note" class="hidden rounded-lg bg-secondary-container/40 border border-outline-variant p-sm font-body text-body-sm text-on-surface" role="status">
-        Halaman pelacakan status pengerjaan dan garansi digital akan tersedia pada Tahap 7.
+        Ini adalah simulasi alur escrow. Pantau pesanan dan akses sertifikat garansi digital melalui aplikasi Customer.
       </div>
     </section>
 
     <!-- Actions -->
     <footer class="flex flex-col gap-sm">
-      <button type="button" id="btn-service-status" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
+      <a href="/customer-app/?tab=info" id="btn-service-status" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center rounded px-lg py-md bg-navy text-on-navy font-label text-label-lg shadow-sm transition-colors duration-state-change hover:bg-on-primary-container">
         <span data-design-text-token="label-lg">Lihat Status Servis</span>
-      </button>
+      </a>
 
-      <a href="../customer-home/0301CustomerHome.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="w-full inline-flex items-center justify-center rounded px-lg py-md bg-surface text-navy border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
-        <span data-design-text-token="label-lg">Kembali ke Beranda</span>
+      <a href="/digital-warranty/0801DigitalWarranty.html" data-component-id="button-tertiary" data-component-type="button" data-component-variant="tertiary" class="w-full inline-flex items-center justify-center rounded px-lg py-md bg-surface text-navy border border-outline-variant font-label text-label-lg transition-colors duration-state-change hover:bg-surface-container-low">
+        <span data-design-text-token="label-lg">Lihat Garansi Digital</span>
       </a>
     </footer>
 
   </main>
 
   <script>
-    (function () {
-      var btn = document.getElementById('btn-service-status');
-      var note = document.getElementById('status-note');
-      if (btn && note) {
-        btn.addEventListener('click', function () {
-          note.classList.remove('hidden');
-        });
-      }
+    (function(){
+      try {
+        var o=JSON.parse(localStorage.getItem('risel_order')||'null');
+        if(o){
+          var method=document.getElementById('success-payment-method');
+          if(method) method.textContent=o.paymentMethod||'QRIS';
+          var id=document.querySelector('.font-mono.text-mono-sm.tabular-nums');
+          if(id) id.textContent=o.id||'TRX-DEMO';
+          var total=document.querySelector('.font-headline.text-title-md.text-navy.tabular-nums');
+          if(total) total.textContent=o.total||'Menunggu penawaran harga mitra';
+        }
+      } catch(e) {}
     })();
   </script>
 
