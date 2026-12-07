@@ -485,13 +485,23 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         });
       });
 
+      // Navigasi bawah customer: arahkan ke halaman prototype yang sudah tersedia.
+      var customerRoutes = {
+        'Beranda': '/customer-home/0301CustomerHome.html',
+        'Pesanan': '/order-history/0803OrderHistory.html',
+        'Aktivitas': '/service-tracking/0701ServiceTracking.html',
+        'Profil': '/customer-profile/0804CustomerProfile.html'
+      };
+
       document.querySelectorAll('.nav-tab').forEach(function (tab) {
-        tab.addEventListener('click', function () {
-          var name = tab.getAttribute('data-nav-tab');
-          if (name !== 'Beranda') {
-            showToast('Halaman ' + name + ' akan tersedia pada tahap berikutnya.');
-          }
-        });
+        var name = tab.getAttribute('data-nav-tab');
+        var target = customerRoutes[name];
+        if (target) {
+          tab.setAttribute('aria-label', name);
+          tab.addEventListener('click', function () {
+            window.location.href = target;
+          });
+        }
       });
     })();
   </script>
